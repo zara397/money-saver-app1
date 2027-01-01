@@ -1,0 +1,22 @@
+{
+  "name": "money-saver-goal-tracker",
+  "version": "1.1.0",
+  "description": "Offline Digital Piggy Bank & Customizable Daily Savings Goal Tracker (PWA + Capacitor Android)",
+  "private": true,
+  "scripts": {
+    "prepare:www": "node scripts/prepare-www.mjs",
+    "cap:add:android": "npm run prepare:www && npx cap add android",
+    "cap:sync": "npm run prepare:www && npx cap sync android",
+    "build:apk": "bash scripts/build-android.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

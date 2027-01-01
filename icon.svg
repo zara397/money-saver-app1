@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Coin floating above piggy -->
+  <circle cx="256" cy="136" r="50" fill="url(#coin)" stroke="#fef3c7" stroke-width="8"/>
+  <text x="256" y="156" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" fill="#92400e">₹</text>
+  <!-- Piggy body -->
+  <ellipse cx="256" cy="304" rx="134" ry="102" fill="#ffffff"/>
+  <!-- Ears -->
+  <path d="M180 220 C168 184 198 176 218 206 Z" fill="#ffffff"/>
+  <path d="M332 220 C344 184 314 176 294 206 Z" fill="#ffffff"/>
+  <!-- Slot -->
+  <rect x="220" y="220" width="72" height="14" rx="7" fill="#047857"/>
+  <!-- Snout -->
+  <ellipse cx="384" cy="308" rx="34" ry="28" fill="#d1fae5" stroke="#ffffff" stroke-width="6"/>
+  <circle cx="376" cy="308" r="5" fill="#047857"/>
+  <circle cx="394" cy="308" r="5" fill="#047857"/>
+  <!-- Eye -->
+  <circle cx="316" cy="276" r="10" fill="#064e3b"/>
+  <circle cx="319" cy="273" r="3" fill="#ffffff"/>
+  <!-- Legs -->
+  <rect x="176" y="382" width="38" height="44" rx="16" fill="#ffffff"/>
+  <rect x="298" y="382" width="38" height="44" rx="16" fill="#ffffff"/>
+  <!-- Tail -->
+  <path d="M126 292 C92 276 92 246 116 248" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+</svg>

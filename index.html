@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9f6e" />
+  <meta name="description" content="Money Saver - Offline Digital Piggy Bank & Customizable Daily Savings Goal Tracker" />
+  <title>Money Saver - Savings Goal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="./icon.svg" alt="Money Saver" class="brand-logo" />
+        <div class="brand-text">
+          <strong data-i18n="appName">Money Saver</strong>
+          <span data-i18n="appTagline">Savings Goal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="home" type="button">
+          <span class="nav-icon" data-icon="home"></span>
+          <span data-i18n="navHome">Home</span>
+        </button>
+        <button class="nav-item" data-view="goals" type="button">
+          <span class="nav-icon" data-icon="target"></span>
+          <span data-i18n="navGoals">Goals</span>
+        </button>
+        <button class="nav-item" data-view="challenge" type="button">
+          <span class="nav-icon" data-icon="grid"></span>
+          <span data-i18n="navChallenge">Daily Grid</span>
+        </button>
+        <button class="nav-item" data-view="history" type="button">
+          <span class="nav-icon" data-icon="clock"></span>
+          <span data-i18n="navHistory">History</span>
+        </button>
+        <button class="nav-item" data-view="settings" type="button">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span data-i18n="navSettings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="sidebarNewGoalBtn" type="button">
+          <span data-icon="plus"></span>
+          <span data-i18n="newGoal">New Goal</span>
+        </button>
+        <div class="offline-badge">
+          <span class="offline-dot"></span>
+          <span data-i18n="offlinePrivate">100% Offline &amp; Private</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Mobile / Desktop Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="./icon.svg" alt="" class="topbar-logo mobile-only" />
+          <div>
+            <h1 id="pageTitle" class="page-title">Money Saver</h1>
+            <p id="pageSubtitle" class="page-subtitle">Smart daily savings tracker</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="streak-pill" id="headerStreakPill" title="Current saving streak">
+            <span>🔥</span>
+            <strong id="headerStreakCount">0</strong>
+            <span class="streak-label" data-i18n="days">days</span>
+          </div>
+          <button class="icon-btn" id="headerLockBtn" type="button" aria-label="Lock app" title="Lock App" hidden>
+            <span data-icon="lock"></span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle theme" title="Toggle Dark/Light Theme">
+            <span data-icon="moon"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <main class="view-container" id="viewContainer">
+        <!-- HOME VIEW -->
+        <section class="view active" id="view-home"></section>
+
+        <!-- GOALS VIEW -->
+        <section class="view" id="view-goals"></section>
+
+        <!-- GOAL DETAIL VIEW -->
+        <section class="view" id="view-goal-detail"></section>
+
+        <!-- DAILY GRID CHALLENGE VIEW -->
+        <section class="view" id="view-challenge"></section>
+
+        <!-- HISTORY VIEW -->
+        <section class="view" id="view-history"></section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item active" data-view="home" type="button">
+        <span data-icon="home"></span>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button class="bottom-nav-item" data-view="goals" type="button">
+        <span data-icon="target"></span>
+        <span data-i18n="navGoals">Goals</span>
+      </button>
+      <button class="bottom-nav-fab" id="mobileFabBtn" type="button" aria-label="Add new goal or deposit">
+        <span data-icon="plus"></span>
+      </button>
+      <button class="bottom-nav-item" data-view="challenge" type="button">
+        <span data-icon="grid"></span>
+        <span data-i18n="navChallenge">Daily Grid</span>
+      </button>
+      <button class="bottom-nav-item" data-view="settings" type="button">
+        <span data-icon="settings"></span>
+        <span data-i18n="navSettings">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / Bottom Sheet Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Close">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+
+  <!-- Full-Screen PIN Lock Overlay -->
+  <div class="pin-lock-overlay" id="pinLockOverlay" hidden role="dialog" aria-modal="true" aria-label="PIN Lock">
+    <div class="pin-lock-card">
+      <img src="./icon.svg" alt="Money Saver" class="pin-lock-logo" />
+      <h2 id="pinLockTitle" data-i18n="enterPin">Enter 4-digit PIN</h2>
+      <p id="pinLockSubtitle" class="pin-lock-sub"></p>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <div class="pin-keypad" id="pinKeypad">
+        <button type="button" class="pin-key" data-pin-digit="1">1</button>
+        <button type="button" class="pin-key" data-pin-digit="2">2</button>
+        <button type="button" class="pin-key" data-pin-digit="3">3</button>
+        <button type="button" class="pin-key" data-pin-digit="4">4</button>
+        <button type="button" class="pin-key" data-pin-digit="5">5</button>
+        <button type="button" class="pin-key" data-pin-digit="6">6</button>
+        <button type="button" class="pin-key" data-pin-digit="7">7</button>
+        <button type="button" class="pin-key" data-pin-digit="8">8</button>
+        <button type="button" class="pin-key" data-pin-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-ghost" id="pinCancelBtn" data-i18n="cancel">Cancel</button>
+        <button type="button" class="pin-key" data-pin-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-ghost" id="pinBackspaceBtn" aria-label="Backspace" data-icon="backspace"></button>
+      </div>
+      <button type="button" class="link-btn mt-12" id="pinHintBtn" hidden data-i18n="showHint">Show Hint</button>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./icons.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
